@@ -1,0 +1,61 @@
+[main]
+mod_name = cap_cut_draft
+active = yes
+# 0：严重错误，1：错误，2：警告，3：信息，4：调试，5：跟踪调试
+debug = 3
+dry_run = no
+is_capcut_env = false
+draft_domain =  https://127.0.0.1
+port = 8080
+preview_router = /draft/downloader
+is_upload_draft = false
+draft_save_path = your-customize-the-draft-storage-path
+is_compress = false
+
+[cap_cut_draft]
+oss_bucket_name = your-bucket-name
+oss_access_key_id = your-access-key-id
+oss_access_key_secret = your-access-key-secret
+oss_endpoint = https://your-endpoint.aliyuncs.com
+
+mp4_oss_bucket_name = your-bucket-name
+mp4_oss_access_key_id = your-access-key-id
+mp4_oss_access_key_secret = your-access-key-secret
+mp4_oss_region = your-region
+mp4_oss_endpoint = https://your-endpoint.aliyuncs.com
+
+# 关于本地以及服务器日志配置，选择对应的进行配置
+# 因为服务器是配置了 gunicorn + systemctl ，所以日志输出在gunicorn + systemctl配置的路径
+# 本地运行就会输出在：/var/log/hz_pc/hz_pc.log
+
+# 本地运行设置
+[loggers]
+keys = root
+
+[formatters]
+keys = defaultFormatter
+
+[formatter_defaultFormatter]
+format = %(asctime)s %(process)s [%(levelname)s] %(message)s
+datefmt = %Y-%m-%d %H:%M:%S
+class = logging.Formatter
+
+[handlers]
+keys = defaultHandler, fileHandler
+
+[handler_defaultHandler]
+class = StreamHandler
+level = INFO
+formatter = defaultFormatter
+args = (sys.stdout,)
+
+[handler_fileHandler]
+class = logging.handlers.RotatingFileHandler
+level = INFO
+formatter = defaultFormatter
+args = ('/var/log/error.log', 'w', 100000000, 3, 'utf-8', False)
+
+[logger_root]
+level = INFO
+handlers = defaultHandler, fileHandler
+qualname = root

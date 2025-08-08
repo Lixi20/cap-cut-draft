@@ -1,0 +1,6 @@
+imageio
+psutil
+flask
+requests
+oss2
+happy-python==0.6.1
