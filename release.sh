@@ -6,11 +6,11 @@ echo "正在拉取最新代码..."
 git pull || { echo "git pull 失败"; exit 1; }
 
 # 创建运行用户（如果不存在）
-id huanzhou || useradd --comment HuanZhou --home-dir /var/lib/huanzhou --shell /sbin/nologin --create-home --system --user-group huanzhou
+id ${service_name} || useradd --comment CapCut --home-dir /var/lib/${service_name} --shell /sbin/nologin --create-home --system --user-group ${service_name}
 
 # 创建目录并设置权限
 mkdir -p /var/cache/capcut/ /var/log/${service_name}/ /var/log/${service_name}/backup
-chown -R huanzhou:huanzhou /var/cache/capcut/
+chown -R ${service_name}:${service_name} /var/cache/capcut/
 
 # 拷贝 service 文件和配置文件
 echo y | cp ${service_name}.service /usr/lib/systemd/system/${service_name}.service
@@ -31,8 +31,8 @@ fi
 
 # 确保日志文件存在并设置正确的权限
 touch /var/log/${service_name}/${service_name}.log
-chown huanzhou:huanzhou /var/log/${service_name}/${service_name}.log /var/log/${service_name}/${service_name}.log
-chown -R huanzhou:huanzhou /var/log/${service_name}/backup
+chown ${service_name}:${service_name} /var/log/${service_name}/${service_name}.log /var/log/${service_name}/${service_name}.log
+chown -R ${service_name}:${service_name} /var/log/${service_name}/backup
 
 # 重载服务并启动
 systemctl daemon-reload
